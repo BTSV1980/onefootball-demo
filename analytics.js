@@ -36,7 +36,7 @@
       if (id) window.amplitude.setUserId(id);
       const identify = new window.amplitude.Identify();
       Object.entries({ synthetic: true, language: 'en', ...properties }).forEach(([key, value]) => identify.set(key, value));
-      window.amplitude.identify(identify);
+      return window.amplitude.identify(identify).promise;
     },
     reset() { if (ready) { window.engagement?.gs?.closeAll(); window.amplitude.reset(); } },
     async engagement(kind) {
@@ -60,7 +60,7 @@
         setup: async () => {}, execute: async event => {
           event.event_properties = { ...provenance(), ...event.event_properties }; return event;
         } });
-      window.amplitude.add(window.sessionReplay.plugin({ sampleRate: 1 }));
+      window.amplitude.add(window.sessionReplay.plugin({ sampleRate: 1, storeType: 'idb', captureDocumentTitle: true }));
       window.amplitude.add(window.engagement.plugin());
       const id = window.ofGetUserId?.();
       await window.amplitude.init(config.apiKey, id, {
@@ -71,12 +71,21 @@
         identityStorage: 'localStorage'
       }).promise;
       ready = true;
-      window.ofTelemetry.identify(window.ofGetUserId?.(), window.ofUserProperties?.());
+      await window.ofTelemetry.identify(window.ofGetUserId?.(), window.ofUserProperties?.());
       for (const event of pending.splice(0)) window.amplitude.track(event.name, event.properties);
       if (!forced && config.nativeWebExperimentEnabled) {
+        // Supply fresh eligibility immediately, without waiting for historical user enrichment.
+        // Official Web Experiment IntegrationPlugin contract. Native script still assigns variants
+        // and creates impressions; this adapter forwards them through the existing Analytics SDK.
+        window.experimentIntegration = {
+          getUser: () => ({ user_id: window.amplitude.getUserId(), device_id: window.amplitude.getDeviceId(),
+            user_properties: { synthetic: true, ...window.ofUserProperties?.() } }),
+          track: event => { window.amplitude.track(event.eventType, event.eventProperties); return true; }
+        };
+        await window.amplitude.flush().promise;
         await load(`https://cdn.amplitude.com/script/${config.apiKey}.experiment.js`);
       }
-      status('Analytics, Replay and Engagement initialized. Native arrival still needs verification.');
+      status('Analytics, Replay and Engagement initialized. Fan ID: ' + window.amplitude.getUserId());
       window.dispatchEvent(new Event('of:telemetry-ready'));
     } catch (error) {
       failed = true;
