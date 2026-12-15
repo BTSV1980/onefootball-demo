@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" data-native-variant="control">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101210">
+  <meta name="description" content="An interactive, unofficial OneFootball demo. Discover the stories, pick a match and explore a simulated streaming purchase.">
+  <title>OneFootball — The game is calling · Demo</title>
+  <link rel="icon" href="ball.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script defer src="analytics.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="demo-strip">UNOFFICIAL INTERACTIVE DEMO <span>·</span> No real payments or live broadcasts</div>
+  <header class="header">
+    <a class="wordmark" href="#/" aria-label="OneFootball demo home"><span class="brand-symbol">1</span> ONEFOOTBALL</a>
+    <nav aria-label="Main navigation">
+      <a href="#/" data-nav="home">News</a>
+      <a href="#/tv" data-nav="tv">OneFootball TV</a>
+      <a href="#/library" data-nav="library">My matches</a>
+    </nav>
+    <button class="account ghost" id="account-button">Sign in</button>
+  </header>
+  <main id="app" tabindex="-1"></main>
+  <footer class="footer"><a class="wordmark" href="#/"><span class="brand-symbol">1</span> ONEFOOTBALL</a><p>No one gets you closer.</p><div class="footer-bottom"><span>Independent demo for product exploration. Not an official OneFootball service.</span><span>Illustrative fixtures, original editorial copy and generated imagery.</span></div></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="modal" aria-labelledby="modal-title"><button class="modal-close" aria-label="Close dialog">×</button><div id="modal-content"></div></dialog>
+  <details class="studio" id="studio"><summary>Demo controls</summary><div class="studio-body"><h2>Presentation controls</h2><p>Separate from the fan journey.</p><label for="variant-control">Experience</label><select id="variant-control"><option value="auto">Native experiment / control fallback</option><option value="control">Present control</option><option value="treatment">Present treatment</option></select><p id="integration-status">Loading integrations…</p><p id="variant-status"></p><button id="reset-demo" class="outline">Reset to a fresh fan</button><button id="open-demo-stream" class="outline">Open demo stream</button><button id="payment-failure" class="outline">Simulate next payment failure</button><button id="playback-failure" class="outline">Simulate next playback failure</button><a href="https://app.amplitude.com/analytics/onefootballdemo/home" target="_blank" rel="noopener">Open Amplitude</a><details><summary>Recent business events</summary><ol id="event-log"></ol></details></div></details>
+  <noscript><p>This interactive demo needs JavaScript. No real payment is made.</p></noscript>
+</body>
+</html>
