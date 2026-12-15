@@ -4,7 +4,7 @@ window.ONEFOOTBALL_CONFIG = {
   region: 'US',
   apiKey: '3c614c79579241da24c44c747c98ca00',
   enabled: true,
-  nativeWebExperimentEnabled: false,
+  nativeWebExperimentEnabled: true,
   flagKey: 'onefootball-match-context',
   guideKey: 'guide-onefootball-ready-fo',
   surveyKey: 'survey-onefootball-match-pu',
