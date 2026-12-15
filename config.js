@@ -6,7 +6,7 @@ window.ONEFOOTBALL_CONFIG = {
   enabled: true,
   nativeWebExperimentEnabled: false,
   flagKey: 'onefootball-match-context',
-  guideKey: '',
-  surveyKey: '',
+  guideKey: 'guide-onefootball-ready-fo',
+  surveyKey: 'survey-onefootball-match-pu',
   datasetVersion: 'onefootball-v1'
 };

@@ -56,6 +56,7 @@
     if(['success','player'].includes(page)&&!state.purchases.some(p=>p.matchId===state.selected)){navigate('/match/'+state.selected);return;}
     const pages={home, tv, article:()=>article(currentMatch()),match:()=>offer(currentMatch()),signin:auth,checkout,success,player,library};
     if(!pages[page])page='home';
+    window.ofTelemetry.identify(null, window.ofUserProperties());
     $('#app').innerHTML=pages[page]();
     document.title=`${({home:'The game is calling',tv:'OneFootball TV',article:currentMatch().headline,match:currentMatch().home+' vs '+currentMatch().away,signin:'Your matchday account',checkout:'Demo checkout',success:'Your match is ready',player:'Demo stream',library:'My matches'})[page]} · OneFootball Demo`;
     document.querySelectorAll('[data-nav]').forEach(el=>el.classList.toggle('active',el.dataset.nav===page||el.dataset.nav==='tv'&&['match','signin','checkout','success','player'].includes(page)));
@@ -76,7 +77,7 @@
     $('#buy-match')?.addEventListener('click',startPurchase);
     $('#stream-details')?.addEventListener('toggle',event=>{if(event.target.open)track('Stream Details Opened');});
     $('#need-help')?.addEventListener('click',help);
-    $('#signin-form')?.addEventListener('submit',event=>{event.preventDefault();const data=new FormData(event.target);state.name=String(data.get('name')).trim()||'Alex';state.signedIn=true;save();window.ofTelemetry.identify(state.userId,window.ofUserProperties());track('Sign In Completed');navigate('/checkout');});
+    $('#signin-form')?.addEventListener('submit',event=>{event.preventDefault();const data=new FormData(event.target);state.name=String(data.get('name')).trim()||'Alex';state.signedIn=true;state.userId=window.amplitude?.getUserId?.()||state.userId;save();window.ofTelemetry.identify(state.userId,window.ofUserProperties());track('Sign In Completed');navigate('/checkout');});
     $('#complete-purchase')?.addEventListener('click',()=>{
       if(paymentFailure){paymentFailure=false;track('Purchase Failed',{'Failure Reason':'Simulated payment rejection'});$('#payment-error').innerHTML='<p class="error-message">Demo payment could not be completed. No payment was taken. Please try again.</p>';return;}
       const item=currentMatch();if(state.purchases.some(p=>p.matchId===item.id)){navigate('/success');return;}

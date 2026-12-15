@@ -33,7 +33,7 @@
     },
     identify(id, properties = {}) {
       if (!ready) return;
-      window.amplitude.setUserId(id);
+      if (id) window.amplitude.setUserId(id);
       const identify = new window.amplitude.Identify();
       Object.entries({ synthetic: true, language: 'en', ...properties }).forEach(([key, value]) => identify.set(key, value));
       window.amplitude.identify(identify);
