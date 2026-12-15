@@ -103,7 +103,7 @@
     const value=event.target.value,url=new URL(location.href);if(value==='auto')url.searchParams.delete('variant');else url.searchParams.set('variant',value);
     window.ofTelemetry.reset();state=fresh();save();url.hash='/';location.replace(url.href);
   };
-  $('#reset-demo').onclick=()=>{window.ofTelemetry.reset();state=fresh();save();const url=new URL(location.href);url.hash='/';location.replace(url.href);};
+  $('#reset-demo').onclick=()=>{window.ofTelemetry.reset();state=fresh();save();const url=new URL(location.href);url.searchParams.set('reset',crypto.randomUUID());url.hash='/';location.replace(url.href);};
   $('#open-demo-stream').onclick=()=>{state.streamOpen=true;save();toast('The simulated stream is open.');};
   $('#payment-failure').onclick=()=>{paymentFailure=true;toast('The next demo payment will fail once.');};
   $('#playback-failure').onclick=()=>{playbackFailure=true;toast('The next demo playback start will fail once.');};
